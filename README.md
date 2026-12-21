@@ -1,6 +1,0 @@
-# Tesla Adaptive Ridge: Streamlit research app
-Upload `app.py`, `engine.py`, `data_sources.py`, `requirements.txt`, `README.md` to a separate GitHub repo and deploy app.py on Streamlit. Add `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` to Streamlit Secrets.
-
-The model is an adaptive Ridge regression, re-estimated for each historical 5-minute bar using 32 recent training bars, with a six-bar embargo for 30-minute future labels. Uses price momentum, volatility, moving-average deviations and time indicators. A 30-minute forecast triggers a long-only paper trade only if expected return exceeds assumed round-trip costs plus 1.2%. Maximum 25% capital allocation; next-bar-open entry and approximately 30-minute exit; no overnight trades.
-
-The parameters were chosen retrospectively from the earlier 500-configuration experiment, whose best +0.27% result was subject to multiple-testing bias and optimistic execution. This new version does not reproduce or guarantee that gain. It requests up to 180 days of Alpaca IEX history but access limitations may shorten coverage. The final 20% of available forecasts is shown separately; because parameters were previously selected using overlapping historical dates, it may not be genuinely unseen. No external news or supplier data is used by the adaptive regression. No real broker orders.
