@@ -12,7 +12,7 @@ BASE='https://data.alpaca.markets'
 def headers(key,secret):return {'APCA-API-KEY-ID':key,'APCA-API-SECRET-KEY':secret}
 
 @st.cache_data(ttl=300,show_spinner=False)
-def fetch_bars(key,secret,days=55):
+def fetch_bars(key,secret,days=180):
     end=datetime.now(timezone.utc)-timedelta(minutes=3)
     start=end-timedelta(days=days)
     params={'symbols':','.join(SYMBOLS),'timeframe':'5Min','start':start.isoformat(),
@@ -39,7 +39,7 @@ def fetch_bars(key,secret,days=55):
     return frames
 
 @st.cache_data(ttl=900,show_spinner=False)
-def fetch_news(key,secret,days=55,max_pages=25):
+def fetch_news(key,secret,days=180,max_pages=100):
     now=datetime.now(timezone.utc)
     params={'symbols':'TSLA','start':(now-timedelta(days=days)).isoformat(),
             'end':now.isoformat(),'limit':50,'sort':'asc'}
